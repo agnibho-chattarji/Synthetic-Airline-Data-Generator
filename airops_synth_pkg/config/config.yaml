@@ -1,0 +1,56 @@
+# config/config.yaml
+
+# Parameters from your original config.py
+start: "2026-01-01T05:00:00"
+days: 5 # Let's use 10 days for faster iteration
+airports: ["ATL", "LAX", "ORD", "DFW", "DEN", "JFK", "SFO", "SEA", "MCO", "CLT", "BOS", "MIA"]
+hub: "ATL"
+tails: 150
+crew_per_role:
+  Captain: 1450
+  FO: 1450
+  FA: 12200
+
+seed: 425
+
+scenarios:
+  thunderstorm_hub: true
+  aog: true
+  runway_closure: false
+  crew_stress: false
+
+output:
+  format: "csv"
+  root: "data"
+  
+origin_weights:
+  ATL: 0.4
+  LAX: 0.2
+  ORD: 0.2
+
+# --- NEW PARAMETERS FOR "TRICKLE-DOWN" SIMULATION ---
+
+# Simulation
+avg_flights_per_aircraft_day: 3       # <-- The key you were missing
+min_turnaround_time_mins: 40      # The *physical minimum* time
+scheduled_turnaround_time_mins: 80 # The *planned* time (creates a 20-min buffer)
+max_duty_hours: 12
+min_rest_hours: 8
+avg_load_factor: 0.85
+realistic_flight_time_padding_factor: 0.85 # 10% flight time buffer
+operational_cancellation_threshold_mins: 480 # 5-hour delay = cancel
+
+# Passengers
+connecting_passenger_ratio: 0.40
+connection_time_range_mins: [50, 180]
+loyalty_tier_distribution: ["Platinum", "Gold", "Silver", "Bronze"]
+loyalty_weights: [0.05, 0.15, 0.30, 0.50]
+ssr_probabilities: {"WCHR": 0.03, "UMNR": 0.01, "PETC": 0.02}
+
+# Anomalies (Tuned down for more On-Time flights)
+major_weather_event_hub_prob: 0.05
+major_weather_event_spoke_prob: 0.05
+aog_incident_probability: 0.01
+in_flight_fault_probability: 0.03
+ground_handling_delay_probability: 0.015
+ground_handling_delay_range_mins: [20, 45]
